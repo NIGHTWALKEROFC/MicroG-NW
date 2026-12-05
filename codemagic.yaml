@@ -1,0 +1,49 @@
+# MicroG NW: builds and signs the MicroG NW APK (app.nw.android.gms) on Codemagic's free Mac machine.
+#
+# One-time setup in Codemagic:
+#   Code signing identities > Android keystores: the keystore named  nightwalker_keystore
+#   (the same keystore as NW Patcher. Keep using it for every release, or MicroG NW cannot update itself.)
+workflows:
+  microg-nw:
+    name: MicroG NW (release APK)
+    instance_type: mac_mini_m2
+    max_build_duration: 90
+    environment:
+      android_signing:
+        - nightwalker_keystore
+      java: 17
+      vars:
+        _JAVA_OPTIONS: "-Djava.awt.headless=true"
+    triggering:
+      events:
+        - push
+      branch_patterns:
+        - pattern: main
+          include: true
+          source: true
+    scripts:
+      - name: Accept Android SDK licenses
+        script: |
+          SDK="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-$HOME/Library/Android/sdk}}"
+          mkdir -p "$SDK/licenses"
+          printf "\n24333f8a63b6825ea9c5514f83c2829b004d1fee\n84831b9409646a918e30573bab4c9c91346d8abd" > "$SDK/licenses/android-sdk-license"
+          exit 0
+      - name: Build unsigned release APKs
+        script: |
+          set -e
+          chmod +x ./gradlew
+          ./gradlew :play-services-core:assembleRelease --no-daemon --stacktrace
+      - name: Sign the APKs with nightwalker_keystore
+        script: |
+          set -e
+          BT=$(ls -d "${ANDROID_SDK_ROOT:-${ANDROID_HOME:-$HOME/Library/Android/sdk}}"/build-tools/* | sort -V | tail -n 1)
+          mkdir -p signed
+          for apk in $(find play-services-core/build/outputs/apk -name "*.apk"); do
+            out="signed/$(basename "${apk%.apk}")-signed.apk"
+            "$BT/zipalign" -f -p 4 "$apk" "/tmp/aligned.apk"
+            "$BT/apksigner" sign --ks "$CM_KEYSTORE_PATH" --ks-pass "pass:$CM_KEYSTORE_PASSWORD" \
+              --ks-key-alias "$CM_KEY_ALIAS" --key-pass "pass:$CM_KEY_PASSWORD" --out "$out" /tmp/aligned.apk
+            "$BT/apksigner" verify --print-certs "$out" | head -n 3
+          done
+    artifacts:
+      - signed/*.apk
