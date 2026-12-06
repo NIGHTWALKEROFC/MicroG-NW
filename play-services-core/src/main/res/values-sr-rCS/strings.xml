@@ -177,7 +177,7 @@ Možete onemogućiti registraciju uređaja na Google nakon što je podešavanje 
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging je pružalac push obaveštenja koji koriste mnoge aplikacije trećih lica. Da biste ga koristili, morate omogućiti registraciju uređaja.</string>
     <string name="pref_gcm_confirm_new_apps_title">Traži odobrenje za registraciju nove aplikacije da bi primala obaveštenja</string>
     <string name="pref_gcm_confirm_new_apps_summary">Ukloni sve registracije</string>
-    <string name="pref_about_title">O microG RE</string>
+    <string name="pref_about_title">O MicroG NW</string>
     <string name="pref_hide_launcher_icon">Sakrij ikonu u pokretaču</string>
     <string name="hide_launcher_icon_dialog_message">Ako je omogućeno, MicroG će biti skriven u tvom pokretaču aplikacija. MicroG se može otvoriti iz informacija o aplikaciji koje se nalaze na listi sistemskih aplikacija tvog uređaja.</string>
     <string name="hide_launcher_icon_updating_title">Sačekaj dok se aplikacija ažurira</string>

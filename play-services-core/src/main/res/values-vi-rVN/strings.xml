@@ -167,7 +167,7 @@ Vui lòng thiết lập mật khẩu, mã PIN hoặc khóa màn hình bằng m�
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging là nhà cung cấp thông báo đẩy được sử dụng bởi nhiều ứng dụng bên thứ ba. Để sử dụng, bạn phải bật đăng ký thiết bị.</string>
     <string name="pref_gcm_confirm_new_apps_title">Xác nhận ứng dụng mới</string>
     <string name="pref_gcm_confirm_new_apps_summary">Hỏi trước khi cho phép ứng dụng nhận thông báo đẩy</string>
-    <string name="pref_about_title">Giới thiệu về microG RE</string>
+    <string name="pref_about_title">Giới thiệu về MicroG NW</string>
     <string name="pref_hide_launcher_icon">Ẩn ứng dụng</string>
     <string name="hide_launcher_icon_dialog_message">Nếu bật, MicroG sẽ bị ẩn trong trình khởi chạy ứng dụng của bạn. MicroG có thể được mở từ thông tin ứng dụng trong danh sách ứng dụng hệ thống trên thiết bị của bạn.</string>
     <string name="hide_launcher_icon_updating_title">Vui lòng đợi trong khi ứng dụng đang được cập nhật</string>

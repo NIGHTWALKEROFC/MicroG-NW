@@ -1,7 +1,6 @@
 name: Crowdin pull and merge
 
 on:
-  # NW: the scheduled Crowdin run is disabled (translations are not maintained in this fork).
   workflow_dispatch:
 
 jobs:

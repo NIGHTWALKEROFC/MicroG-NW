@@ -177,7 +177,7 @@ Voit poistaa Google-laitteen rekisteröinnin käytöstä tilin asennuksen jälke
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging on push-ilmoituspalvelu, jota monet kolmannen osapuolen sovellukset käyttävät. Jotta voit käyttää sitä, sinun on otettava laitteen rekisteröinti käyttöön.</string>
     <string name="pref_gcm_confirm_new_apps_title">Vahvista uudet sovellukset</string>
     <string name="pref_gcm_confirm_new_apps_summary">Kysy ennen uuden sovelluksen rekisteröintiä push-ilmoitusten vastaanottamiseksi</string>
-    <string name="pref_about_title">Tietoja: microG RE</string>
+    <string name="pref_about_title">Tietoja: MicroG NW</string>
     <string name="pref_hide_launcher_icon">Piilota kuvake sovellusvalikosta</string>
     <string name="hide_launcher_icon_dialog_message">Jos toiminto on käytössä, MicroG piilotetaan sovellusvalikosta. MicroG on avattavissa laitteesi järjestelmäsovellusluettelossa olevista sovelluksen tiedoista.</string>
     <string name="hide_launcher_icon_updating_title">Odota, kun sovellusta päivitetään</string>

@@ -1,8 +1,3 @@
-# MicroG NW: builds and signs the MicroG NW APK (app.nw.android.gms) on Codemagic's free Mac machine.
-#
-# One-time setup in Codemagic:
-#   Code signing identities > Android keystores: the keystore named  nightwalker_keystore
-#   (the same keystore as NW Patcher. Keep using it for every release, or MicroG NW cannot update itself.)
 workflows:
   microg-nw:
     name: MicroG NW (release APK)
@@ -14,8 +9,6 @@ workflows:
       java: 17
       vars:
         _JAVA_OPTIONS: "-Djava.awt.headless=true"
-        # The build reads git tags to compute a version. A new repo has no tags, so skip that:
-        # the app version comes from build.gradle (ourGmsVersionName) either way.
         GRADLE_MICROG_VERSION_WITHOUT_GIT: "1"
     triggering:
       events:

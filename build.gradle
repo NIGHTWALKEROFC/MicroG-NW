@@ -5,7 +5,7 @@
 
 buildscript {
     ext.applicationNamespace = "com.google.android.gms"
-    ext.basePackageName = "app.nw" // MicroG NW: package becomes app.nw.android.gms
+    ext.basePackageName = "app.nw"
 
     ext.cronetVersion = '102.5005.125'
     ext.wearableVersion = '0.1.1'
