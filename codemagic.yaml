@@ -14,6 +14,9 @@ workflows:
       java: 17
       vars:
         _JAVA_OPTIONS: "-Djava.awt.headless=true"
+        # The build reads git tags to compute a version. A new repo has no tags, so skip that:
+        # the app version comes from build.gradle (ourGmsVersionName) either way.
+        GRADLE_MICROG_VERSION_WITHOUT_GIT: "1"
     triggering:
       events:
         - push
